@@ -1,0 +1,1468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gravitational Potential &amp; Escape Velocity</title>
+    <!-- Tailwind CSS for premium responsive styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- MathJax for high-quality mathematical typesetting -->
+    <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)'], ['$', '$']],
+        displayMath: [['\\[', '\\]'], ['$$', '$$']]
+      }
+    };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <style>
+        .canvas-container {
+            position: relative;
+            background: #060913;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid #1e293b;
+            box-shadow: inset 0 4px 30px rgba(0, 0, 0, 0.8);
+        }
+        .derivation-block {
+            background: #0f172a;
+            border: 1px solid #1e293b;
+            padding: 1.5rem;
+            border-radius: 12px;
+            font-family: 'Times New Roman', Times, serif;
+            line-height: 1.8;
+        }
+        input::-webkit-outer-spin-button,
+        input::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        /* Custom range sliders matching deep space theme */
+        input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            background: #1e293b;
+            height: 6px;
+            border-radius: 9999px;
+            outline: none;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: #a78bfa;
+            cursor: pointer;
+            transition: background 0.15s, transform 0.1s;
+        }
+        input[type="range"]::-webkit-slider-thumb:hover {
+            background: #8b5cf6;
+            transform: scale(1.15);
+        }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-100 font-sans selection:bg-purple-500/30 selection:text-purple-200">
+
+    <!-- Header -->
+    <header class="bg-slate-950 text-white py-16 px-6 border-b border-purple-950 relative overflow-hidden">
+        <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-purple-950/40 via-slate-950/80 to-slate-950 pointer-events-none"></div>
+        <div class="max-w-4xl mx-auto relative z-10">
+            <h1 class="text-4xl md:text-5xl font-extrabold mb-4 bg-clip-text text-transparent bg-gradient-to-r from-purple-200 to-violet-300">
+                Gravitational Potential &amp; Escape Velocity
+            </h1>
+            <div class="flex flex-wrap gap-3 mb-6">
+                <span class="bg-purple-950/80 text-purple-300 border border-purple-900/50 px-3 py-1 rounded-full text-xs font-semibold backdrop-blur-sm">Equipotentials</span>
+                <span class="bg-purple-950/80 text-purple-300 border border-purple-900/50 px-3 py-1 rounded-full text-xs font-semibold backdrop-blur-sm">Potential Well</span>
+                <span class="bg-purple-950/80 text-purple-300 border border-purple-900/50 px-3 py-1 rounded-full text-xs font-semibold backdrop-blur-sm">Lagrangian Point L1</span>
+                <span class="bg-purple-950/80 text-purple-300 border border-purple-900/50 px-3 py-1 rounded-full text-xs font-semibold backdrop-blur-sm">Escape Velocity</span>
+            </div>
+            <div class="bg-purple-950/20 p-6 rounded-2xl border border-purple-900/40 backdrop-blur-md">
+                <div class="text-xs font-bold uppercase tracking-wider text-purple-400 mb-1">IB / AQA / OCR / EDEXCEL</div>
+                <h2 class="text-xl font-semibold mb-2 text-purple-300">Learning Objectives</h2>
+                <ul class="list-disc ml-5 space-y-1.5 text-slate-300 text-sm">
+                    <li>Explain the physical significance of equipotential lines, gravitational potential, and potential energy.</li>
+                    <li>Derive and apply the formula for escape velocity from planetary surfaces.</li>
+                    <li>Differentiate orbital paths (circular, elliptical, parabolic, hyperbolic) based on launching speeds.</li>
+                    <li>Understand the physics of the Lagrangian point (\(L_1\)) as a potential maximum barrier.</li>
+                </ul>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-4xl mx-auto py-12 px-6 space-y-16">
+
+        <!-- Nature of Science -->
+        <section class="prose prose-invert max-w-none bg-slate-900/30 p-6 rounded-2xl border border-purple-950 shadow-sm relative overflow-hidden">
+            <div class="absolute top-0 right-0 w-24 h-24 bg-purple-950/10 rounded-full -mr-8 -mt-8 pointer-events-none opacity-50"></div>
+            <h2 class="text-2xl font-bold border-b-2 border-purple-950 pb-2 text-purple-200">Nature of Science</h2>
+            <p class="italic text-slate-400 leading-relaxed text-sm md:text-base">
+                "How do we model the energetic boundaries of our universe? The concept of gravitational potential provides a mathematical landscape—a potential well—that allows us to visualize gravity not just as an invisible pulling force, but as an energetic terrain. By exploring escape velocity, we witness how simple conservation laws allow us to predict the exact speed needed to break free from these cosmic wells. Science advances by creating these powerful, abstract models—like potential gradients and escape thresholds—which turn complex planetary trajectories into elegant, solvable energy equations."
+            </p>
+        </section>
+
+        <!-- Section 1: Equipotentials & Work Done -->
+        <section class="space-y-6">
+            <h2 class="text-2xl font-bold border-b-2 border-purple-900 pb-2 text-purple-200">1. Equipotential Lines &amp; Potential Gradients</h2>
+            <p class="text-slate-300 leading-relaxed text-sm md:text-base">
+                The gravitational field is conservative, meaning the work done in moving a mass is independent of the path taken. To map this field, we use two key geometrical features:
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="bg-slate-900/50 p-5 rounded-xl border border-purple-950/60 space-y-2">
+                    <span class="bg-purple-900/40 text-purple-300 text-xs px-2.5 py-1 rounded-full font-bold">Field Lines</span>
+                    <p class="text-xs text-slate-400 leading-relaxed">
+                        These vectors show the direction a small point mass will accelerate when placed in the field. Field lines always point radially inward toward the center of a mass.
+                    </p>
+                </div>
+                <div class="bg-slate-900/50 p-5 rounded-xl border border-purple-950/60 space-y-2">
+                    <span class="bg-purple-900/40 text-purple-300 text-xs px-2.5 py-1 rounded-full font-bold">Lines of Equipotential</span>
+                    <p class="text-xs text-slate-400 leading-relaxed">
+                        These curves join up adjacent points in space that share the same gravitational potential value (\(V\)). They are similar to altitude contour lines on topographical maps.
+                    </p>
+                </div>
+            </div>
+            <p class="text-slate-300 leading-relaxed text-sm md:text-base">
+                An essential rule of field geometry is that **equipotential lines and field lines are always perpendicular to each other** (\(90^\circ\)). Since potential difference \(\Delta V = 0\) along an equipotential line, the work done in moving a mass along one is zero:
+                $$W = m\Delta V = 0$$
+                Furthermore, where equipotential lines are closest together, the **potential gradient** is greatest, indicating the strongest gravitational field strength (\(g\)):
+                $$g = -\frac{\Delta V}{\Delta r}$$
+            </p>
+
+            <!-- Simulation A: Equipotential & Work Done Mapper -->
+            <div class="space-y-4 pt-4">
+                <h3 class="font-bold text-xl text-purple-300">Simulation A: Interactive Equipotential &amp; Work Done Mapper</h3>
+                <p class="text-sm text-slate-400">
+                    **Click and drag the glowing probe** around the central planet. The dashed rings represent equipotentials, and solid radial arrows are field lines. Drag the probe *along* a dashed ring to see that the work done remains zero, or move it *radially* between rings to measure the work done.
+                </p>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                    <!-- Canvas -->
+                    <div class="canvas-container h-[280px] lg:col-span-7">
+                        <canvas id="canvas-equipotential-map" class="w-full h-full block cursor-pointer"></canvas>
+                    </div>
+
+                    <!-- Panel -->
+                    <div class="bg-slate-900/40 p-5 rounded-2xl border border-purple-950 flex flex-col justify-between space-y-4 lg:col-span-5 text-xs">
+                        <div class="space-y-3">
+                            <span class="text-purple-200 font-bold block text-sm border-b border-purple-950 pb-1.5">Apparatus Controls</span>
+                            
+                            <div>
+                                <label class="block text-slate-400 font-semibold mb-1 flex justify-between">
+                                    <span>Probe Mass (\(m\)):</span>
+                                    <span id="lbl-eq-probe-m" class="text-purple-400 font-bold">100 kg</span>
+                                </label>
+                                <input type="range" id="slider-eq-probe-m" min="10" max="1000" step="10" value="100" class="w-full" oninput="updateEquipotentialParams()">
+                            </div>
+                            
+                            <button onclick="resetEquipotentialPath()" class="w-full py-2 bg-purple-900/30 hover:bg-purple-900/50 text-purple-200 border border-purple-900/40 font-bold rounded-lg transition-all text-center">
+                                Clear Path Trail
+                            </button>
+                        </div>
+
+                        <div class="bg-slate-950 border border-purple-950/60 p-3 rounded-xl space-y-1.5 font-mono text-[10px] leading-relaxed">
+                            <div class="flex justify-between"><span>Radial Distance (\(r\)):</span> <span id="lbl-eq-r" class="font-bold text-slate-300">-- km</span></div>
+                            <div class="flex justify-between"><span>Potential (\(V\)):</span> <span id="lbl-eq-v" class="font-bold text-purple-400">-- MJ/kg</span></div>
+                            <div class="flex justify-between border-t border-purple-950/40 pt-1"><span>Path Work Done (\(W\)):</span> <span id="lbl-eq-work" class="font-bold text-emerald-400">-- J</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Potential Wells & Lagrangian Hills -->
+        <section class="space-y-6">
+            <h2 class="text-2xl font-bold border-b-2 border-purple-200 pb-2 text-purple-200">2. Gravitational Potential Wells &amp; Lagrangian Hills</h2>
+            <p class="text-slate-300 leading-relaxed text-sm md:text-base">
+                Because gravity is purely attractive, the gravitational potential at infinity is defined as **zero** (zero reference point). Consequently, bringing a mass closer to another body represents "falling down" a **potential well**, causing the potential energy value to drop below zero (becoming negative):
+                $$V = -\frac{GM}{r}$$
+                When modeling a spacecraft traveling between the Earth and the Moon, it must climb out of the deep potential well of the Earth. Between the two bodies lies the **Lagrangian Point \(L_1\)**, which acts as a local "potential hill" maximum where their opposing gravitational field strengths cancel out perfectly. Once the spacecraft is pushed past \(L_1\), it falls down the moon's potential hill.
+            </p>
+
+            <!-- Simulation B: Lagrangian Potential Well Sandbox -->
+            <div class="space-y-4 pt-4">
+                <h3 class="font-bold text-xl text-purple-300">Simulation B: Earth-Moon Lagrangian Potential Hill</h3>
+                <p class="text-sm text-slate-400">
+                    **Drag the spacecraft** on the top canvas. Watch its potential trace along the dual potential well below. Try to drag it over the \(L_1\) Lagrangian peak (yellow line) to watch it slide down the potential slope toward the Moon.
+                </p>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                    <!-- Visualizers (7 columns) -->
+                    <div class="lg:col-span-7 space-y-4">
+                        <div class="canvas-container h-[220px]">
+                            <canvas id="canvas-lagrange-map" class="w-full h-full block cursor-pointer"></canvas>
+                        </div>
+                        <div class="bg-slate-950 p-4 rounded-xl border border-purple-950 relative">
+                            <div class="text-[10px] uppercase font-mono tracking-wider text-slate-400 mb-2">Dual Potential Well \(V(r)\) Map</div>
+                            <svg id="svg-lagrange-well" class="w-full h-24 overflow-visible">
+                                <path id="svg-well-path" d="" fill="none" stroke="#a78bfa" stroke-width="2.5"></path>
+                                <line x1="0" y1="0" x2="100%" y2="0" stroke="rgba(255,255,255,0.15)"></line>
+                                <circle id="svg-probe-dot" cx="0" cy="0" r="5.5" fill="#ef4444" class="transition-all duration-75"></circle>
+                                <line id="svg-l1-line" x1="0" y1="0" x2="0" y2="100%" stroke="#eab308" stroke-dasharray="3,3" stroke-width="1.5"></line>
+                            </svg>
+                            <div class="flex justify-between text-[9px] font-mono text-slate-500 mt-1">
+                                <span>Earth Well</span>
+                                <span class="text-[#eab308]">L1 Lagrange Point (Peak)</span>
+                                <span>Moon Well</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Readout Panel (5 columns) -->
+                    <div class="bg-slate-900/40 p-5 rounded-2xl border border-purple-950 flex flex-col justify-between space-y-4 lg:col-span-5 text-xs h-[356px]">
+                        <div class="space-y-4">
+                            <span class="text-purple-200 font-bold block text-sm border-b border-purple-950 pb-1.5">Lagrangian System Parameters</span>
+                            
+                            <div>
+                                <label class="block text-slate-400 font-semibold mb-1 flex justify-between">
+                                    <span>Mass of Earth (Body 1):</span>
+                                    <span id="lbl-lag-m1" class="text-purple-400 font-bold">100 × 10²² kg</span>
+                                </label>
+                                <input type="range" id="slider-lag-m1" min="30" max="250" step="5" value="100" class="w-full" oninput="updateLagrangeParams()">
+                            </div>
+
+                            <div>
+                                <label class="block text-slate-400 font-semibold mb-1 flex justify-between">
+                                    <span>Mass of Moon (Body 2):</span>
+                                    <span id="lbl-lag-m2" class="text-orange-400 font-bold">12 × 10²² kg</span>
+                                </label>
+                                <input type="range" id="slider-lag-m2" min="2" max="60" step="1" value="12" class="w-full" oninput="updateLagrangeParams()">
+                            </div>
+                        </div>
+
+                        <div class="bg-slate-950 border border-purple-950/60 p-3 rounded-xl space-y-1.5 font-mono text-[10px] leading-relaxed">
+                            <div class="flex justify-between"><span>L1 Distance (from Earth):</span> <span id="lbl-lag-l1-dist" class="font-bold text-[#eab308]">-- m</span></div>
+                            <div class="flex justify-between"><span>Spacecraft Net Field |g|:</span> <span id="lbl-lag-net-g" class="font-bold text-violet-400">-- N/kg</span></div>
+                            <div class="flex justify-between"><span>Spacecraft Potential V:</span> <span id="lbl-lag-net-v" class="font-bold text-rose-400">-- MJ/kg</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-slate-900/40 p-6 rounded-2xl border border-purple-950/80 space-y-6 mt-8 shadow-md">
+                <div class="border-b border-purple-950/60 pb-3">
+                    <h3 class="font-bold text-lg text-purple-300">Potential Mathematical Landscapes: \(V\) vs. \(r\) and \(V\) vs. \(1/r\)</h3>
+                    <p class="text-xs text-slate-400 mt-1">
+                        Plotting the gravitational potential \(V\) reveals how variable transformations can linearize inverse physical relations. Use the mass controller to see how the hyperbolic curve and linearized slope scale together.
+                    </p>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Graph 1: V vs r -->
+                    <div class="bg-slate-950 p-4 rounded-xl border border-purple-950/30 relative">
+                        <div class="text-[10px] uppercase font-mono tracking-wider text-slate-400 mb-2 flex justify-between">
+                            <span>Potential \(V\) vs. Distance \(r\)</span>
+                            <span class="text-purple-400 font-bold">\(V = -\frac{GM}{r}\)</span>
+                        </div>
+                        <svg id="svg-graph-v-r" class="w-full h-40 overflow-visible">
+                            <!-- Grid lines -->
+                            <line x1="12%" y1="10%" x2="95%" y2="10%" stroke="rgba(255,255,255,0.05)" stroke-width="1"></line>
+                            <line x1="12%" y1="50%" x2="95%" y2="50%" stroke="rgba(255,255,255,0.05)" stroke-width="1"></line>
+                            <line x1="12%" y1="90%" x2="95%" y2="90%" stroke="rgba(255,255,255,0.05)" stroke-width="1"></line>
+                            
+                            <!-- Axes -->
+                            <line x1="12%" y1="10%" x2="12%" y2="92%" stroke="#4b5563" stroke-width="1.5"></line> <!-- Y axis -->
+                            <line x1="12%" y1="10%" x2="95%" y2="10%" stroke="#4b5563" stroke-width="1.5"></line> <!-- X axis (V=0 is top) -->
+                            
+                            <!-- Curve -->
+                            <path id="path-v-r" d="" fill="none" stroke="#a78bfa" stroke-width="2.5"></path>
+                            
+                            <!-- Axis Ticks & Labels -->
+                            <text x="3%" y="13%" fill="#cbd5e1" font-size="8" font-family="monospace">V = 0</text>
+                            <text x="92%" y="16%" fill="#cbd5e1" font-size="8" font-family="monospace">r</text>
+                            <text x="3%" y="85%" fill="#f87171" font-size="8" font-family="monospace">-V</text>
+                        </svg>
+                    </div>
+
+                    <!-- Graph 2: V vs 1/r -->
+                    <div class="bg-slate-950 p-4 rounded-xl border border-purple-950/30 relative">
+                        <div class="text-[10px] uppercase font-mono tracking-wider text-slate-400 mb-2 flex justify-between">
+                            <span>Potential \(V\) vs. Inverse Distance \(1/r\)</span>
+                            <span class="text-emerald-400 font-bold">\(V = -GM \cdot (1/r)\)</span>
+                        </div>
+                        <svg id="svg-graph-v-inv-r" class="w-full h-40 overflow-visible">
+                            <!-- Grid lines -->
+                            <line x1="12%" y1="10%" x2="95%" y2="10%" stroke="rgba(255,255,255,0.05)" stroke-width="1"></line>
+                            <line x1="12%" y1="50%" x2="95%" y2="50%" stroke="rgba(255,255,255,0.05)" stroke-width="1"></line>
+                            <line x1="12%" y1="90%" x2="95%" y2="90%" stroke="rgba(255,255,255,0.05)" stroke-width="1"></line>
+                            
+                            <!-- Axes -->
+                            <line x1="12%" y1="10%" x2="12%" y2="92%" stroke="#4b5563" stroke-width="1.5"></line> <!-- Y axis -->
+                            <line x1="12%" y1="10%" x2="95%" y2="10%" stroke="#4b5563" stroke-width="1.5"></line> <!-- X axis (V=0 is top) -->
+                            
+                            <!-- Straight Line -->
+                            <line id="line-v-inv-r" x1="0" y1="0" x2="0" y2="0" stroke="#34d399" stroke-width="2.5"></line>
+                            
+                            <!-- Axis Ticks & Labels -->
+                            <text x="3%" y="13%" fill="#cbd5e1" font-size="8" font-family="monospace">V = 0</text>
+                            <text x="90%" y="16%" fill="#cbd5e1" font-size="8" font-family="monospace">1/r</text>
+                            <text x="3%" y="85%" fill="#f87171" font-size="8" font-family="monospace">-V</text>
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- Interactive Slider -->
+                <div class="bg-slate-950/60 p-4 rounded-xl border border-purple-950/30 flex flex-col md:flex-row md:items-center justify-between gap-4 text-xs">
+                    <div class="flex-1">
+                        <label class="block text-slate-400 font-semibold mb-1 flex justify-between">
+                            <span>Central Body Mass (\(M\)):</span>
+                            <span id="lbl-graph-m" class="text-purple-400 font-bold">5.0 × 10²⁴ kg</span>
+                        </label>
+                        <input type="range" id="slider-graph-m" min="1.0" max="10.0" step="0.5" value="5.0" class="w-full" oninput="updatePotentialGraphs()">
+                    </div>
+                    <div class="font-mono text-[10px] text-slate-400 max-w-xs leading-relaxed border-t md:border-t-0 md:border-l border-purple-950/40 pt-3 md:pt-0 md:pl-4">
+                        Linear Slope (\(-GM\)) of linearized model:
+                        <div id="lbl-graph-slope" class="text-emerald-400 font-bold text-sm mt-1">-- N m² kg⁻¹</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Escaping the Earth & Orbit Profiles -->
+        <section class="space-y-6">
+            <h2 class="text-2xl font-bold border-b-2 border-purple-200 pb-2 text-purple-200">3. Escape Velocities &amp; Launch Orbits</h2>
+            <p class="text-slate-300 leading-relaxed text-sm md:text-base">
+                To launch a satellite permanently away from a planet's surface, the spacecraft's total mechanical energy must be non-negative. This minimum speed required for an unpowered projectile to escape to infinity from a planet's surface is the **escape velocity** (\(v_e\)):
+                $$E_{\text{total}} = E_k + E_p \ge 0 \implies \frac{1}{2}mv_e^2 - \frac{GMm}{R} = 0 \implies v_e = \sqrt{\frac{2GM}{R}}$$
+            </p>
+            <p class="text-slate-300 leading-relaxed text-sm md:text-base">
+                Depending on the initial launching speed (\(v_0\)) relative to the circular orbital speed (\(v_c = \sqrt{\frac{GM}{r}}\)) and escape velocity (\(v_e = \sqrt{2} v_c\)), we observe different geometrical orbit shapes:
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs font-mono">
+                <div class="bg-slate-900 p-4 rounded-xl border border-purple-950/40">
+                    <div class="text-sky-400 font-bold mb-1">Sub-orbital &amp; Circular</div>
+                    <div>• \(v_0 < 7.8\text{ km/s}\): returns to Earth.</div>
+                    <div class="mt-0.5">• \(v_0 = 7.8\text{ km/s}\): stable circular orbit.</div>
+                </div>
+                <div class="bg-slate-900 p-4 rounded-xl border border-purple-950/40">
+                    <div class="text-indigo-400 font-bold mb-1">Elliptical Orbit</div>
+                    <div>• \(7.8 < v_0 < 11.2\text{ km/s}\): sways along an elliptical path.</div>
+                </div>
+                <div class="bg-slate-900 p-4 rounded-xl border border-purple-950/40">
+                    <div class="text-amber-400 font-bold mb-1">Parabolic &amp; Hyperbolic</div>
+                    <div>• \(v_0 = 11.2\text{ km/s}\): escapes along a parabolic path.</div>
+                    <div class="mt-0.5">• \(v_0 > 11.2\text{ km/s}\): escapes along a hyperbolic path.</div>
+                </div>
+            </div>
+
+            <!-- Simulation C: Orbital Launcher & Energies -->
+            <div class="space-y-4 pt-4">
+                <h3 class="font-bold text-xl text-purple-300">Simulation C: Interactive Orbit Shape Launcher</h3>
+                <p class="text-sm text-slate-400">
+                    Sway the horizontal launch speed slider to simulate different orbit trajectories. Click "Launch" to watch the satellite sweep around Earth, and track the real-time energy conversion between **Kinetic Energy (green)** and **Gravitational Potential Energy (violet)**.
+                </p>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                    <!-- Animation Canvas -->
+                    <div class="canvas-container h-[280px] lg:col-span-7">
+                        <canvas id="canvas-orbit-launcher" class="w-full h-full block"></canvas>
+                    </div>
+
+                    <!-- Right Controls Panel -->
+                    <div class="bg-slate-900/40 p-5 rounded-2xl border border-purple-950 h-[280px] flex flex-col justify-between shadow-sm lg:col-span-5 text-xs">
+                        <div class="space-y-3">
+                            <span class="text-purple-200 font-bold block text-sm border-b border-purple-950 pb-1.5">Launcher Command Center</span>
+                            
+                            <div>
+                                <label class="block text-slate-400 font-semibold mb-1 flex justify-between">
+                                    <span>Horizontal Velocity (\(v_0\)):</span>
+                                    <span id="lbl-launch-v" class="text-purple-400 font-bold">5.00 km/s</span>
+                                </label>
+                                <input type="range" id="slider-launch-v" min="1.0" max="13.0" step="0.1" value="5.0" class="w-full" oninput="updateLaunchParams()">
+                            </div>
+
+                            <button onclick="fireOrbitLauncher()" class="w-full py-2.5 bg-purple-600 hover:bg-purple-700 text-white font-bold rounded-xl transition shadow">
+                                Fire Launch Impulse / Reset
+                            </button>
+                        </div>
+
+                        <div class="border-t border-purple-950/60 pt-3 space-y-1 font-mono text-[10px] bg-slate-950 p-2.5 rounded-lg border border-purple-900/30">
+                            <div class="flex justify-between"><span>Regime Status:</span> <span id="lbl-launch-regime" class="font-bold text-sky-400">--</span></div>
+                            <div class="flex justify-between"><span>Instantaneous Speed:</span> <span id="lbl-launch-speed" class="font-bold text-emerald-400">-- km/s</span></div>
+                            <div class="flex justify-between"><span>Total Energy Status:</span> <span id="lbl-launch-status" class="font-bold text-rose-400">--</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Mathematical Derivations -->
+        <section class="space-y-6">
+            <h2 class="text-2xl font-bold border-b-2 border-purple-900 pb-2 text-purple-200">4. Mathematical Derivations</h2>
+            
+            <div class="bg-slate-900/40 p-6 rounded-xl border border-purple-950 shadow-sm space-y-3">
+                <span class="bg-purple-950 text-purple-300 text-xs px-2.5 py-1 rounded-full font-bold uppercase tracking-wider">Derivation 1: Escape Velocity from Surface Gravity</span>
+                <div class="derivation-block text-xs space-y-3 font-serif text-slate-300">
+                    <p><b>Step 1: Write down energy conservation from surface to infinity</b><br>
+                    At the planetary surface (radius \(R\)), the total mechanical energy of an escaping projectile of mass \(m\) must equal at least zero to arrive at infinity (zero potential limit) with no residual kinetic energy:<br>
+                    \[E_k + E_p = 0 \implies \frac{1}{2} m v_e^2 - \frac{G M m}{R} = 0\]</p>
+                    
+                    <p><b>Step 2: Solve for escape velocity \(v_e\)</b><br>
+                    Cancel the mass of the projectile \(m\) and isolate \(v_e\):<br>
+                    \[\frac{1}{2} v_e^2 = \frac{G M}{R} \implies v_e = \sqrt{\frac{2 G M}{R}}\]</p>
+
+                    <p><b>Step 3: Substitute surface gravitational field strength \(g = \frac{GM}{R^2}\)</b><br>
+                    Express \(GM\) as \(g R^2\) and substitute:<br>
+                    \[v_e = \sqrt{\frac{2(g R^2)}{R}} \implies \mathbf{v_e = \sqrt{2 g R}}\]</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5: Solved Worked Examples -->
+        <section class="space-y-6">
+            <h2 class="text-2xl font-bold border-b-2 border-purple-200 pb-2 text-purple-200">5. Solved Worked Examples</h2>
+            
+            <!-- Worked Example 1 -->
+            <div class="bg-slate-900/40 p-6 rounded-xl border border-purple-950 shadow-sm space-y-3">
+                <span class="bg-purple-950 text-purple-300 text-xs px-2.5 py-1 rounded-full font-bold uppercase tracking-wider">Worked Example 1: Potential at the Earth's Surface</span>
+                <p class="text-sm text-slate-200 font-semibold mt-2">
+                    Question: Calculate the gravitational potential at the surface of the Earth. Take the Earth's radius as \(R_E = 6.4 \times 10^6\text{ m}\) (6.4 Mm) and the Earth's mass as \(M_E = 6.0 \times 10^{24}\text{ kg}\). The gravitational constant \(G = 6.67 \times 10^{-11}\text{ N m}^2\text{ kg}^{-2}\).
+                </p>
+                <div class="derivation-block text-xs space-y-3 font-serif text-slate-300">
+                    <p class="font-bold font-sans text-purple-300 text-sm">Step-by-step Solution:</p>
+                    <p>We apply the formula for the gravitational potential due to a large sphere:<br>
+                    \[V_g = -\frac{GM}{r}\]<br>
+                    Substitute the values:<br>
+                    \[V_g = -\frac{6.67 \times 10^{-11} \times 6.0 \times 10^{24}}{6.4 \times 10^6}\]<br>
+                    Evaluate the expression:<br>
+                    \[V_g = -\frac{4.002 \times 10^{14}}{6.4 \times 10^6} \approx \mathbf{-6.3 \times 10^7\text{ J kg}^{-1}}\]</p>
+                </div>
+            </div>
+
+            <!-- Worked Example 2 -->
+            <div class="bg-slate-900/40 p-6 rounded-xl border border-purple-950 shadow-sm space-y-3">
+                <span class="bg-purple-950 text-purple-300 text-xs px-2.5 py-1 rounded-full font-bold uppercase tracking-wider">Worked Example 2: Change in Gravitational Potential Energy</span>
+                <p class="text-sm text-slate-200 font-semibold mt-2">
+                    Question: At a point \(X\) in space, the gravitational potential is \(-8\text{ J kg}^{-1}\). At a point \(Y\), the gravitational potential is \(-3\text{ J kg}^{-1}\). Calculate the change in gravitational potential energy when a mass of size \(4\text{ kg}\) moves from \(X\) to \(Y\).
+                </p>
+                <div class="derivation-block text-xs space-y-3 font-serif text-slate-300">
+                    <p class="font-bold font-sans text-purple-300 text-sm">Step-by-step Solution:</p>
+                    <p><b>Step 1: Calculate the change in potential \(\Delta V\)</b><br>
+                    The change is always computed as final potential minus initial potential:<br>
+                    \[\Delta V = V_{\text{final}} - V_{\text{initial}} = (-3\text{ J kg}^{-1}) - (-8\text{ J kg}^{-1}) = +5\text{ J kg}^{-1}\]</p>
+                    
+                    <p><b>Step 2: Calculate the change in potential energy \(\Delta E_p\)</b><br>
+                    \[\Delta E_p = m \Delta V = 4\text{ kg} \times 5\text{ J kg}^{-1} = \mathbf{+20\text{ J}}\]</p>
+                    <p><b>Conceptual Insight:</b> Because the energy required is positive (+20 J), the mass has climbed higher in the potential well, moving toward infinity where potential energy is greater (closer to zero).</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 6: Calculation Challenges -->
+        <section class="space-y-10">
+            <h2 class="text-3xl font-bold text-center text-purple-300 pt-8 border-t border-purple-950">Calculation Challenges</h2>
+
+            <!-- Challenge 1 -->
+            <div class="bg-slate-900/40 p-8 rounded-2xl shadow-md border border-purple-950">
+                <div class="flex items-start justify-between mb-4 border-b border-purple-950 pb-3">
+                    <h3 class="text-xl font-bold text-purple-300">Challenge 1: Escape Speed from Mars</h3>
+                    <span class="text-slate-500 font-mono text-sm">[6 Marks]</span>
+                </div>
+                <p class="mb-4 text-sm leading-relaxed text-slate-300">
+                    Calculate the escape velocity from the surface of Mars. The radius of Mars is \(R_M = 3.39 \times 10^6\text{ m}\) and the mass of Mars is \(M_M = 6.42 \times 10^{23}\text{ kg}\). 
+                    Let the gravitational constant \(G = 6.67 \times 10^{-11}\text{ N m}^2\text{ kg}^{-2}\).
+                </p>
+
+                <div class="space-y-4">
+                    <div class="space-y-2">
+                        <p class="font-bold text-sm text-slate-200">Determine the escape velocity in meters per second (m/s). [6 marks]</p>
+                        <div class="flex gap-3 items-center mt-1 text-slate-300">
+                            <input type="number" id="task1-input" class="p-2 bg-slate-950 border border-purple-950 rounded-lg w-48 outline-none focus:ring-2 focus:ring-purple-500 font-mono text-slate-200" placeholder="Enter velocity">
+                            <span class="text-slate-400 text-sm">m/s</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-6 flex flex-wrap gap-3">
+                    <button onclick="checkTask1()" class="bg-indigo-600 text-white px-6 py-2.5 rounded-lg font-bold hover:bg-indigo-700 transition shadow">Check Answer</button>
+                    <button onclick="toggleSolution('sol-1')" class="bg-slate-800 text-slate-200 px-6 py-2.5 rounded-lg font-bold hover:bg-slate-700 transition">Show Full Solution</button>
+                </div>
+                <p id="msg-task-1" class="mt-4 font-medium"></p>
+                
+                <!-- Solution Block 1 -->
+                <div id="sol-1" class="hidden mt-4 p-6 bg-slate-900 border-l-4 border-purple-500 rounded-xl text-sm space-y-4 text-slate-300">
+                    <strong class="text-slate-200 font-bold">Step-by-step Solution:</strong>
+                    <p>We use the escape velocity formula:<br>
+                    \[v_e = \sqrt{\frac{2 G M}{R}}\]<br>
+                    Substitute the values of Mars:<br>
+                    \[v_e = \sqrt{\frac{2 \times 6.67 \times 10^{-11} \times 6.42 \times 10^{23}}{3.39 \times 10^6}}\]<br>
+                    Evaluate the numerator first:<br>
+                    \[2 \times 6.67 \times 10^{-11} \times 6.42 \times 10^{23} = 8.564 \times 10^{13}\]<br>
+                    Divide by the radius of Mars:<br>
+                    \[\frac{8.564 \times 10^{13}}{3.39 \times 10^6} \approx 2.526 \times 10^7\]<br>
+                    Take the square root:<br>
+                    \[v_e = \sqrt{2.526 \times 10^7} \approx \mathbf{5026\text{ m/s}} \quad (\approx 5.03\text{ km/s})\]</p>
+                </div>
+            </div>
+
+            <!-- Challenge 2 -->
+            <div class="bg-slate-900/40 p-8 rounded-2xl shadow-md border border-purple-950">
+                <div class="flex items-start justify-between mb-4 border-b border-purple-950 pb-3">
+                    <h3 class="text-xl font-bold text-purple-300">Challenge 2: Earth-Moon L1 Lagrangian Distance</h3>
+                    <span class="text-slate-500 font-mono text-sm">[4 Marks]</span>
+                </div>
+                <p class="mb-4 text-sm leading-relaxed text-slate-300">
+                    The distance between Earth's center and the Moon's center is \(d = 3.84 \times 10^8\text{ m}\).
+                    The mass of Earth is exactly \(81\) times the mass of the Moon (\(M_E = 81 M_M\)). 
+                    Calculate the distance \(r\) from the center of Earth to the Inner Lagrangian Point (\(L_1\)) where the net gravitational field strength is zero.
+                </p>
+
+                <div class="space-y-4">
+                    <div class="space-y-2">
+                        <div class="flex gap-3 items-center mt-1">
+                            <input type="number" id="task2-input" class="p-2.5 border border-purple-950 rounded-lg w-48 outline-none focus:ring-2 focus:ring-purple-500 font-mono text-slate-200 bg-slate-950" placeholder="Enter distance" step="1000">
+                            <span class="text-slate-500 text-sm">meters (m)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-6 flex flex-wrap gap-3">
+                    <button onclick="checkTask2()" class="bg-indigo-600 text-white px-6 py-2.5 rounded-lg font-bold hover:bg-indigo-700 transition shadow">Check Answer</button>
+                    <button onclick="toggleSolution('sol-2')" class="bg-slate-800 text-slate-200 px-6 py-2.5 rounded-lg font-bold hover:bg-slate-700 transition">Show Full Explanation</button>
+                </div>
+                <p id="msg-task-2" class="mt-4 font-medium"></p>
+                
+                <!-- Solution Block 2 -->
+                <div id="sol-2" class="hidden mt-4 p-6 bg-slate-900 border-l-4 border-purple-500 rounded-xl text-sm space-y-4 text-slate-300">
+                    <strong class="text-slate-200 font-bold">Mathematical Proof &amp; Explanation:</strong>
+                    <p>
+                    Let \(r\) be the distance from Earth's center to \(L_1\). The distance from the Moon's center is therefore \(d - r\).
+                    <br>At \(L_1\), individual field strengths are equal and opposite, so:
+                    \[\frac{G M_E}{r^2} = \frac{G M_M}{(d - r)^2}\]
+                    Substitute \(M_E = 81 M_M\):
+                    \[\frac{81 M_M}{r^2} = \frac{M_M}{(d - r)^2} \implies \frac{81}{r^2} = \frac{1}{(d - r)^2}\]
+                    Take the square root of both sides:
+                    \[\frac{9}{r} = \frac{1}{d - r} \implies 9(d - r) = r \implies 9d = 10r\]
+                    Solve for \(r\):
+                    \[r = 0.9 d = 0.9 \times (3.84 \times 10^8\text{ m}) = \mathbf{3.456 \times 10^8\text{ m}} \quad (\approx 3.46 \times 10^8\text{ m})\]
+                    </p>
+                </div>
+            </div>
+
+            <!-- Challenge 3 -->
+            <div class="bg-slate-900/40 p-8 rounded-2xl shadow-md border border-purple-950">
+                <div class="flex items-start justify-between mb-4 border-b border-purple-950 pb-3">
+                    <h3 class="text-xl font-bold text-purple-300">Challenge 3: Work Done Launching a Payload</h3>
+                    <span class="text-slate-500 font-mono text-sm">[5 Marks]</span>
+                </div>
+                <p class="mb-4 text-sm leading-relaxed text-slate-300">
+                    A satellite of mass \(m = 1200\text{ kg}\) is launched from Earth's surface (\(R_E = 6.40 \times 10^6\text{ m}\)) to a geostationary altitude of \(h = 3.60 \times 10^7\text{ m}\).
+                    Take Earth's mass as \(M_E = 6.00 \times 10^{24}\text{ kg}\) and the gravitational constant \(G = 6.67 \times 10^{-11}\text{ N m}^2\text{ kg}^{-2}\).
+                    Calculate the minimum work required to lift the satellite to this altitude (neglecting kinetic energy changes).
+                </p>
+
+                <div class="space-y-4">
+                    <div class="space-y-2">
+                        <p class="font-bold text-sm text-slate-200">Determine the work required in GigaJoules (GJ). [5 marks]</p>
+                        <div class="flex gap-3 items-center mt-1">
+                            <input type="number" id="task3-input" class="p-2.5 border border-purple-950 rounded-lg w-48 outline-none focus:ring-2 focus:ring-purple-500 font-mono text-slate-200 bg-slate-950" placeholder="Enter work in GJ" step="0.1">
+                            <span class="text-slate-500 text-sm">GJ</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-6 flex flex-wrap gap-3">
+                    <button onclick="checkTask3()" class="bg-indigo-600 text-white px-6 py-2.5 rounded-lg font-bold hover:bg-indigo-700 transition shadow">Check Answer</button>
+                    <button onclick="toggleSolution('sol-3')" class="bg-slate-800 text-slate-200 px-6 py-2.5 rounded-lg font-bold hover:bg-slate-700 transition">Show Full Solution</button>
+                </div>
+                <p id="msg-task-3" class="mt-4 font-medium"></p>
+                
+                <!-- Solution Block 3 -->
+                <div id="sol-3" class="hidden mt-4 p-6 bg-slate-900 border-l-4 border-purple-500 rounded-xl text-sm space-y-4 text-slate-300">
+                    <strong class="text-slate-200 font-bold">Step-by-step Solution:</strong>
+                    <p>
+                    <b>Step 1: Determine the initial and final radial distances from Earth's center</b><br>
+                    At Earth's surface: \(r_{\text{initial}} = R_E = 6.40 \times 10^6\text{ m}\).<br>
+                    At orbit altitude: \(r_{\text{final}} = R_E + h = 6.40 \times 10^6\text{ m} + 3.60 \times 10^7\text{ m} = 4.24 \times 10^7\text{ m}\).
+                    </p>
+                    <p>
+                    <b>Step 2: Calculate the change in gravitational potential \(\Delta V\)</b><br>
+                    \[V_{\text{initial}} = -\frac{GM_E}{r_{\text{initial}}} = -\frac{6.67 \times 10^{-11} \times 6.00 \times 10^{24}}{6.40 \times 10^6} \approx -6.253 \times 10^7\text{ J kg}^{-1}\]<br>
+                    \[V_{\text{final}} = -\frac{GM_E}{r_{\text{final}}} = -\frac{6.67 \times 10^{-11} \times 6.00 \times 10^{24}}{4.24 \times 10^7} \approx -9.439 \times 10^6\text{ J kg}^{-1}\]<br>
+                    \[\Delta V = V_{\text{final}} - V_{\text{initial}} = (-9.439 \times 10^6) - (-6.253 \times 10^7) \approx +5.309 \times 10^7\text{ J kg}^{-1}\]
+                    </p>
+                    <p>
+                    <b>Step 3: Calculate the Work Done \(\Delta E_p\)</b><br>
+                    \[W = m\Delta V = 1200\text{ kg} \times 5.309 \times 10^7\text{ J kg}^{-1} \approx 6.37 \times 10^{10}\text{ J}\]<br>
+                    Converting to GigaJoules (1 GJ = \(10^9\text{ J}\)):<br>
+                    \[W = \frac{6.37 \times 10^{10}\text{ J}}{10^9} = \mathbf{63.7\text{ GJ}}\]
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quick Knowledge Check (MCQs) -->
+        <section class="space-y-8 bg-slate-900/40 p-8 rounded-3xl border border-purple-950 shadow-sm">
+            <h2 class="text-3xl font-bold text-purple-200 border-b-2 border-purple-950 pb-2">Quick Knowledge Check</h2>
+            <div id="quiz-container" class="space-y-8">
+                <!-- Q1 -->
+                <div class="space-y-3">
+                    <p class="font-bold text-lg text-slate-300">1. What is the physical significance of a negative value for gravitational potential \(V_g\)?</p>
+                    <div class="grid grid-cols-1 gap-2.5">
+                        <button onclick="checkMCQ(1, 'A', this)" class="p-3.5 text-left bg-slate-900 border border-purple-950 rounded-xl hover:bg-purple-950/20 transition quiz-opt-1 text-sm text-slate-300">A: It implies that gravitational force acts as a repulsive push at long distances.</button>
+                        <button onclick="checkMCQ(1, 'B', this)" class="p-3.5 text-left bg-slate-900 border border-purple-950 rounded-xl hover:bg-purple-950/20 transition quiz-opt-1 text-sm text-slate-300">B: It is a mathematical convention showing that mechanical work must be done on a mass to move it to infinity where potential is defined as zero.</button>
+                        <button onclick="checkMCQ(1, 'C', this)" class="p-3.5 text-left bg-slate-900 border border-purple-950 rounded-xl hover:bg-purple-950/20 transition quiz-opt-1 text-sm text-slate-300">C: It indicates that the kinetic energy of an escaping body is always negative.</button>
+                    </div>
+                    <p id="feedback-1" class="hidden font-medium text-sm p-3 rounded-lg"></p>
+                </div>
+
+                <!-- Q2 -->
+                <div class="space-y-3">
+                    <p class="font-bold text-lg text-slate-300">2. How much work is done when a mass of \(50\text{ kg}\) is moved along an equipotential surface of potential \(-20\text{ MJ kg}^{-1}\)?</p>
+                    <div class="grid grid-cols-1 gap-2.5">
+                        <button onclick="checkMCQ(2, 'A', this)" class="p-3.5 text-left bg-slate-900 border border-purple-950 rounded-xl hover:bg-purple-950/20 transition quiz-opt-2 text-sm text-slate-300">A: \(0\text{ Joules}\), because the potential difference \(\Delta V = 0\).</button>
+                        <button onclick="checkMCQ(2, 'B', this)" class="p-3.5 text-left bg-slate-900 border border-purple-950 rounded-xl hover:bg-purple-950/20 transition quiz-opt-2 text-sm text-slate-300">B: \(-1.0 \times 10^9\text{ Joules}\), as work is always equal to \(mV_g\).</button>
+                        <button onclick="checkMCQ(2, 'C', this)" class="p-3.5 text-left bg-slate-900 border border-purple-950 rounded-xl hover:bg-purple-950/20 transition quiz-opt-2 text-sm text-slate-300">C: It depends on the path taken between starting and ending points on the surface.</button>
+                    </div>
+                    <p id="feedback-2" class="hidden font-medium text-sm p-3 rounded-lg"></p>
+                </div>
+
+                <!-- Q3 -->
+                <div class="space-y-3">
+                    <p class="font-bold text-lg text-slate-300">3. A projectile is launched from Earth's surface with speed \(v_0 = 9.5\text{ km s}^{-1}\). Which orbit profile will it assume?</p>
+                    <div class="grid grid-cols-1 gap-2.5">
+                        <button onclick="checkMCQ(3, 'A', this)" class="p-3.5 text-left bg-slate-900 border border-purple-950 rounded-xl hover:bg-purple-950/20 transition quiz-opt-3 text-sm text-slate-300">A: It will immediately crash back to Earth following a sub-orbital spiral path.</button>
+                        <button onclick="checkMCQ(3, 'B', this)" class="p-3.5 text-left bg-slate-900 border border-purple-950 rounded-xl hover:bg-purple-950/20 transition quiz-opt-3 text-sm text-slate-300">B: It will assume a stable circular orbit around the equatorial plane.</button>
+                        <button onclick="checkMCQ(3, 'C', this)" class="p-3.5 text-left bg-slate-900 border border-purple-950 rounded-xl hover:bg-purple-950/20 transition quiz-opt-3 text-sm text-slate-300">C: It will enter a bound elliptical orbit around the Earth since \(7.8 < v_0 < 11.2\text{ km s}^{-1}\).</button>
+                    </div>
+                    <p id="feedback-3" class="hidden font-medium text-sm p-3 rounded-lg"></p>
+                </div>
+
+                <!-- Q4 -->
+                <div class="space-y-3">
+                    <p class="font-bold text-lg text-slate-300">4. If the mass of a planet is doubled and its radius is halved, how does the escape velocity from its surface change?</p>
+                    <div class="grid grid-cols-1 gap-2.5">
+                        <button onclick="checkMCQ(4, 'A', this)" class="p-3.5 text-left bg-slate-900 border border-purple-950 rounded-xl hover:bg-purple-950/20 transition quiz-opt-4 text-sm text-slate-300">A: It remains unchanged because the ratio of mass to radius is still proportional.</button>
+                        <button onclick="checkMCQ(4, 'B', this)" class="p-3.5 text-left bg-slate-900 border border-purple-950 rounded-xl hover:bg-purple-950/20 transition quiz-opt-4 text-sm text-slate-300">B: It increases by a factor of 2, since \(v_e = \sqrt{2GM/R}\).</button>
+                        <button onclick="checkMCQ(4, 'C', this)" class="p-3.5 text-left bg-slate-900 border border-purple-950 rounded-xl hover:bg-purple-950/20 transition quiz-opt-4 text-sm text-slate-300">C: It increases by a factor of \(\sqrt{2}\).</button>
+                    </div>
+                    <p id="feedback-4" class="hidden font-medium text-sm p-3 rounded-lg"></p>
+                </div>
+
+                <!-- Q5 -->
+                <div class="space-y-3">
+                    <p class="font-bold text-lg text-slate-300">5. At the Inner Lagrangian Point (\(L_1\)) between the Earth and the Moon, which statement is true regarding the net gravitational field strength and the potential?</p>
+                    <div class="grid grid-cols-1 gap-2.5">
+                        <button onclick="checkMCQ(5, 'A', this)" class="p-3.5 text-left bg-slate-900 border border-purple-950 rounded-xl hover:bg-purple-950/20 transition quiz-opt-5 text-sm text-slate-300">A: Both the net gravitational field strength and the gravitational potential are exactly zero.</button>
+                        <button onclick="checkMCQ(5, 'B', this)" class="p-3.5 text-left bg-slate-900 border border-purple-950 rounded-xl hover:bg-purple-950/20 transition quiz-opt-5 text-sm text-slate-300">B: The net gravitational field strength is zero, but the gravitational potential is at a local maximum (least negative) and is not zero.</button>
+                        <button onclick="checkMCQ(5, 'C', this)" class="p-3.5 text-left bg-slate-900 border border-purple-950 rounded-xl hover:bg-purple-950/20 transition quiz-opt-5 text-sm text-slate-300">C: The net gravitational field strength is maximized, while the gravitational potential is minimized.</button>
+                    </div>
+                    <p id="feedback-5" class="hidden font-medium text-sm p-3 rounded-lg"></p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-slate-950 text-purple-300 py-12 px-6 text-center text-xs border-t border-purple-950">
+        <p>&copy; 2026 Gravitational Potential &amp; Escape Velocity Physics Module.</p>
+    </footer>
+
+    <script>
+        // --- 1. SIMULATION A: EQUIPOTENTIAL & WORK DONE MAPPER ---
+        const canvasEq = document.getElementById('canvas-equipotential-map');
+        const ctxEq = canvasEq ? canvasEq.getContext('2d') : null;
+
+        let eqProbeX = 220;
+        let eqProbeY = 80;
+        let draggingEqProbe = false;
+        let eqMass = 100; // kg
+        let startPotential = null;
+        let eqPathTrail = [];
+
+        function updateEquipotentialParams() {
+            eqMass = parseFloat(document.getElementById('slider-eq-probe-m').value);
+            document.getElementById('lbl-eq-probe-m').innerText = eqMass.toFixed(0) + ' kg';
+        }
+
+        function resetEquipotentialPath() {
+            eqPathTrail = [];
+            startPotential = null;
+        }
+
+        // Mouse/Touch Drag Handlers
+        function getMousePosOnCanvas(canvas, e) {
+            const rect = canvas.getBoundingClientRect();
+            const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+            const clientY = e.clientY ? e.clientY : (e.touches ? e.touches[0].clientY : 0);
+            return {
+                x: (clientX - rect.left) * (canvas.width / rect.width),
+                y: (clientY - rect.top) * (canvas.height / rect.height)
+            };
+        }
+
+        function onEqStart(e) {
+            const pos = getMousePosOnCanvas(canvasEq, e);
+            const dist = Math.sqrt((pos.x - eqProbeX)**2 + (pos.y - eqProbeY)**2);
+            if (dist < 25) {
+                draggingEqProbe = true;
+                if (startPotential === null) {
+                    const cx = canvasEq.width / 2;
+                    const cy = canvasEq.height / 2;
+                    const r_scaled = Math.sqrt((eqProbeX - cx)**2 + (eqProbeY - cy)**2);
+                    const G_sim = 80000;
+                    startPotential = - G_sim / Math.max(15, r_scaled);
+                }
+                e.preventDefault();
+            }
+        }
+
+        function onEqMove(e) {
+            if (draggingEqProbe) {
+                const pos = getMousePosOnCanvas(canvasEq, e);
+                eqProbeX = Math.max(15, Math.min(canvasEq.width - 15, pos.x));
+                eqProbeY = Math.max(15, Math.min(canvasEq.height - 15, pos.y));
+                
+                eqPathTrail.push({ x: eqProbeX, y: eqProbeY });
+                if (eqPathTrail.length > 150) {
+                    eqPathTrail.shift();
+                }
+                e.preventDefault();
+            }
+        }
+
+        function onEqEnd() {
+            draggingEqProbe = false;
+        }
+
+        if (canvasEq) {
+            canvasEq.addEventListener('mousedown', onEqStart);
+            canvasEq.addEventListener('mousemove', onEqMove);
+            window.addEventListener('mouseup', onEqEnd);
+
+            canvasEq.addEventListener('touchstart', onEqStart, {passive: false});
+            canvasEq.addEventListener('touchmove', onEqMove, {passive: false});
+            window.addEventListener('touchend', onEqEnd);
+        }
+
+        function drawEquipotentialMap() {
+            if (!ctxEq) return;
+
+            const w = canvasEq.parentElement.clientWidth;
+            if (canvasEq.width !== w) {
+                canvasEq.width = w;
+                canvasEq.height = 280;
+                eqProbeX = canvasEq.width / 2;
+                eqProbeY = 70;
+                resetEquipotentialPath();
+            }
+
+            ctxEq.clearRect(0, 0, canvasEq.width, canvasEq.height);
+
+            const cx = canvasEq.width / 2;
+            const cy = canvasEq.height / 2;
+
+            // Draw concentric Equipotential circles (Dashed)
+            ctxEq.strokeStyle = 'rgba(139, 92, 246, 0.25)';
+            ctxEq.lineWidth = 1.5;
+            ctxEq.setLineDash([4, 4]);
+            const radii = [33, 50, 80, 125, 180];
+            radii.forEach((r) => {
+                ctxEq.beginPath();
+                ctxEq.arc(cx, cy, r, 0, Math.PI * 2);
+                ctxEq.stroke();
+
+                ctxEq.font = '7px monospace';
+                ctxEq.fillStyle = 'rgba(167, 139, 250, 0.5)';
+                ctxEq.fillText(`-${(80000 / r).toFixed(0)} MJ/kg`, cx + r - 15, cy - 4);
+            });
+            ctxEq.setLineDash([]);
+
+            // Draw radial Field Lines (solid lines crossing equipotentials at 90 deg)
+            ctxEq.strokeStyle = 'rgba(255, 255, 255, 0.08)';
+            ctxEq.lineWidth = 1;
+            const linesCount = 8;
+            for (let i = 0; i < linesCount; i++) {
+                const angle = (i / linesCount) * Math.PI * 2;
+                const endX = cx + Math.cos(angle) * 165;
+                const endY = cy + Math.sin(angle) * 165;
+
+                ctxEq.beginPath();
+                ctxEq.moveTo(cx, cy);
+                ctxEq.lineTo(endX, endY);
+                ctxEq.stroke();
+
+                const arrX = cx + Math.cos(angle) * 95;
+                const arrY = cy + Math.sin(angle) * 95;
+                ctxEq.fillStyle = 'rgba(255, 255, 255, 0.15)';
+                ctxEq.save();
+                ctxEq.translate(arrX, arrY);
+                ctxEq.rotate(angle + Math.PI/2);
+                ctxEq.beginPath();
+                ctxEq.moveTo(0, -4);
+                ctxEq.lineTo(-3, 3);
+                ctxEq.lineTo(3, 3);
+                ctxEq.closePath();
+                ctxEq.fill();
+                ctxEq.restore();
+            }
+
+            // Draw Path Trail
+            if (eqPathTrail.length > 1) {
+                ctxEq.strokeStyle = 'rgba(239, 68, 68, 0.35)';
+                ctxEq.lineWidth = 2;
+                ctxEq.beginPath();
+                for (let i = 0; i < eqPathTrail.length; i++) {
+                    if (i === 0) ctxEq.moveTo(eqPathTrail[i].x, eqPathTrail[i].y);
+                    else ctxEq.lineTo(eqPathTrail[i].x, eqPathTrail[i].y);
+                }
+                ctxEq.stroke();
+            }
+
+            // Draw Central Planet Mass
+            ctxEq.fillStyle = '#1e1b4b';
+            ctxEq.beginPath();
+            ctxEq.arc(cx, cy, 20, 0, Math.PI * 2);
+            ctxEq.fill();
+            ctxEq.strokeStyle = '#818cf8';
+            ctxEq.lineWidth = 2;
+            ctxEq.stroke();
+
+            // Computations at current probe radius
+            const r_pixels = Math.sqrt((eqProbeX - cx)**2 + (eqProbeY - cy)**2);
+            const G_sim = 80000;
+            const currentV = - G_sim / Math.max(15, r_pixels);
+
+            if (startPotential === null) {
+                startPotential = currentV;
+            }
+
+            const deltaV = currentV - startPotential;
+            const workDone = eqMass * deltaV * 1000; 
+
+            document.getElementById('lbl-eq-r').innerText = (r_pixels * 50).toFixed(0) + ' km';
+            document.getElementById('lbl-eq-v').innerText = (currentV / 10).toFixed(1) + ' MJ/kg';
+            
+            const workEl = document.getElementById('lbl-eq-work');
+            if (workEl) {
+                workEl.innerText = (workDone >= 0 ? '+' : '') + workDone.toFixed(0) + ' J';
+                if (Math.abs(workDone) < 500 && draggingEqProbe) {
+                    workEl.className = "font-bold text-emerald-400 drop-shadow-sm";
+                } else {
+                    workEl.className = "font-bold text-slate-300";
+                }
+            }
+
+            // Draw Draggable Probe
+            ctxEq.fillStyle = '#a78bfa';
+            ctxEq.beginPath();
+            ctxEq.arc(eqProbeX, eqProbeY, 6, 0, Math.PI * 2);
+            ctxEq.fill();
+            ctxEq.strokeStyle = '#7c3aed';
+            ctxEq.lineWidth = 1.5;
+            ctxEq.stroke();
+
+            requestAnimationFrame(drawEquipotentialMap);
+        }
+
+        // --- 2. SIMULATION B: EARTH-MOON POTENTIAL HILL ---
+        const canvasLag = document.getElementById('canvas-lagrange-map');
+        const ctxLag = canvasLag ? canvasLag.getContext('2d') : null;
+
+        let lagM1 = 100; // Scaled mass body 1
+        let lagM2 = 12;  // Scaled mass body 2
+        let lagSep = 3.8; 
+
+        // Probe spaceship position
+        let shipX = 180;
+        let shipY = 110;
+        let draggingShip = false;
+
+        let lagX1 = 80;
+        let lagY1 = 110;
+        let lagX2 = 380;
+        let lagY2 = 110;
+
+        function updateLagrangeParams() {
+            lagM1 = parseFloat(document.getElementById('slider-lag-m1').value);
+            lagM2 = parseFloat(document.getElementById('slider-lag-m2').value);
+
+            document.getElementById('lbl-lag-m1').innerText = lagM1.toFixed(0) + ' × 10²² kg';
+            document.getElementById('lbl-lag-m2').innerText = lagM2.toFixed(0) + ' × 10²² kg';
+
+            if (canvasLag) {
+                const startX = 80;
+                lagX2 = startX + 220; // fixed visual separation
+                lagY1 = canvasLag.height / 2;
+                lagY2 = canvasLag.height / 2;
+            }
+
+            // Analytical L1 calculation: r1 / r2 = sqrt(M1 / M2)
+            const d = lagSep * 1e8;
+            const r1 = d * (Math.sqrt(lagM1) / (Math.sqrt(lagM1) + Math.sqrt(lagM2)));
+            document.getElementById('lbl-lag-l1-dist').innerText = (r1 / 1e8).toFixed(3) + ' × 10⁸ m';
+
+            drawLagrangePotentialCurve();
+        }
+
+        function getLagrangeL1Position() {
+            const r1 = Math.sqrt(lagM1) / (Math.sqrt(lagM1) + Math.sqrt(lagM2));
+            return lagX1 + r1 * (lagX2 - lagX1);
+        }
+
+        // Dragger handlers for spaceship probe
+        function onShipStart(e) {
+            const pos = getMousePosOnCanvas(canvasLag, e);
+            const dist = Math.sqrt((pos.x - shipX)**2 + (pos.y - shipY)**2);
+            if (dist < 25) {
+                draggingShip = true;
+                e.preventDefault();
+            }
+        }
+
+        function onShipMove(e) {
+            if (draggingShip) {
+                const pos = getMousePosOnCanvas(canvasLag, e);
+                shipX = Math.max(15, Math.min(canvasLag.width - 15, pos.x));
+                shipY = Math.max(15, Math.min(canvasLag.height - 15, pos.y));
+                e.preventDefault();
+            }
+        }
+
+        function onShipEnd() {
+            draggingShip = false;
+        }
+
+        if (canvasLag) {
+            canvasLag.addEventListener('mousedown', onShipStart);
+            canvasLag.addEventListener('mousemove', onShipMove);
+            window.addEventListener('mouseup', onShipEnd);
+
+            canvasLag.addEventListener('touchstart', onShipStart, {passive: false});
+            canvasLag.addEventListener('touchmove', onShipMove, {passive: false});
+            window.addEventListener('touchend', onShipEnd);
+        }
+
+        function drawLagrangeMap() {
+            if (!ctxLag) return;
+
+            const w = canvasLag.parentElement.clientWidth;
+            if (canvasLag.width !== w) {
+                canvasOrbitWidth = canvasLag.width = w;
+                canvasLag.height = 220;
+                lagY1 = canvasLag.height / 2;
+                lagY2 = canvasLag.height / 2;
+                shipY = canvasLag.height / 2;
+                updateLagrangeParams();
+            }
+
+            ctxLag.clearRect(0, 0, canvasLag.width, canvasLag.height);
+
+            const G_sim = 1000;
+
+            // Draw Earth Body
+            const r1_size = Math.max(12, Math.min(30, 8 + Math.sqrt(lagM1)));
+            ctxLag.fillStyle = '#2563eb';
+            ctxLag.beginPath();
+            ctxLag.arc(lagX1, lagY1, r1_size, 0, Math.PI * 2);
+            ctxLag.fill();
+            ctxLag.strokeStyle = '#1d4ed8';
+            ctxLag.lineWidth = 2;
+            ctxLag.stroke();
+
+            // Draw Moon Body
+            const r2_size = Math.max(6, Math.min(16, 4 + Math.sqrt(lagM2)));
+            ctxLag.fillStyle = '#64748b';
+            ctxLag.beginPath();
+            ctxLag.arc(lagX2, lagY2, r2_size, 0, Math.PI * 2);
+            ctxLag.fill();
+            ctxLag.strokeStyle = '#475569';
+            ctxLag.lineWidth = 1.5;
+            ctxLag.stroke();
+
+            // Draw Lagrange Point L1 Marker
+            const l1X = getLagrangeL1Position();
+            ctxLag.strokeStyle = '#eab308';
+            ctxLag.lineWidth = 1;
+            ctxLag.beginPath();
+            ctxLag.moveTo(l1X, lagY1 - 10);
+            ctxLag.lineTo(l1X, lagY1 + 10);
+            ctxLag.moveTo(l1X - 10, lagY1);
+            ctxLag.lineTo(l1X + 10, lagY1);
+            ctxLag.stroke();
+
+            // Calculations for spaceship probe vectors
+            const d1_probe = Math.sqrt((shipX - lagX1)**2 + (shipY - lagY1)**2);
+            const d2_probe = Math.sqrt((lagX2 - shipX)**2 + (lagY2 - shipY)**2);
+
+            let g1_x = 0, g1_y = 0, g2_x = 0, g2_y = 0;
+            let g1_mag = 0, g2_mag = 0;
+
+            if (d1_probe > 10) {
+                g1_mag = (G_sim * lagM1) / (d1_probe * d1_probe);
+                g1_x = g1_mag * (lagX1 - shipX) / d1_probe;
+                g1_y = g1_mag * (lagY1 - shipY) / d1_probe;
+            }
+            if (d2_probe > 10) {
+                g2_mag = (G_sim * lagM2) / (d2_probe * d2_probe);
+                g2_x = g2_mag * (lagX2 - shipX) / d2_probe;
+                g2_y = g2_mag * (lagY2 - shipY) / d2_probe;
+            }
+
+            const netGx = g1_x + g2_x;
+            const netGy = g1_y + g2_y;
+            const netG = Math.sqrt(netGx*netGx + netGy*netGy);
+
+            const potVal = - (G_sim * lagM1) / Math.max(10, d1_probe) - (G_sim * lagM2) / Math.max(10, d2_probe);
+
+            document.getElementById('lbl-lag-net-g').innerText = (netG / 10).toFixed(2) + ' N/kg';
+            document.getElementById('lbl-lag-net-v').innerText = (potVal / 10).toFixed(1) + ' MJ/kg';
+
+            // Draw individual attractive vector lines
+            ctxLag.strokeStyle = '#60a5fa';
+            ctxLag.lineWidth = 1.5;
+            ctxLag.beginPath();
+            ctxLag.moveTo(shipX, shipY);
+            ctxLag.lineTo(shipX + g1_x * 12, shipY + g1_y * 12);
+            ctxLag.stroke();
+
+            ctxLag.strokeStyle = '#fca5a5';
+            ctxLag.beginPath();
+            ctxLag.moveTo(shipX, shipY);
+            ctxLag.lineTo(shipX + g2_x * 12, shipY + g2_y * 12);
+            ctxLag.stroke();
+
+            ctxLag.strokeStyle = '#c084fc';
+            ctxLag.lineWidth = 2.5;
+            ctxLag.beginPath();
+            ctxLag.moveTo(shipX, shipY);
+            ctxLag.lineTo(shipX + netGx * 12, shipY + netGy * 12);
+            ctxLag.stroke();
+
+            // Spaceship Probe Drawing
+            ctxLag.save();
+            ctxLag.translate(shipX, shipY);
+            const rotAngle = Math.atan2(netGy, netGx);
+            ctxLag.rotate(rotAngle + Math.PI/2);
+            
+            ctxLag.fillStyle = '#e2e8f0';
+            ctxLag.beginPath();
+            ctxLag.moveTo(0, -9);
+            ctxLag.lineTo(-6, 7);
+            ctxLag.lineTo(6, 7);
+            ctxLag.closePath();
+            ctxLag.fill();
+
+            // Thruster flame if moving
+            if (draggingShip) {
+                ctxLag.fillStyle = '#f97316';
+                ctxLag.beginPath();
+                ctxLag.moveTo(-3, 8);
+                ctxLag.lineTo(0, 13);
+                ctxLag.lineTo(3, 8);
+                ctxLag.closePath();
+                ctxLag.fill();
+            }
+
+            ctxLag.restore();
+
+            // Labels
+            ctxLag.font = 'bold 8px monospace';
+            ctxLag.fillStyle = '#cbd5e1';
+            ctxLag.fillText("SPACECRAFT", shipX + 10, shipY - 10);
+            ctxLag.fillText("L1 (Potential Peak)", l1X - 45, lagY1 - 15);
+            ctxLag.fillText("EARTH", lagX1 - 14, lagY1 - r1_size - 6);
+            ctxLag.fillText("MOON", lagX2 - 12, lagY2 - r2_size - 6);
+
+            drawLagrangePotentialCurve();
+            requestAnimationFrame(drawLagrangeMap);
+        }
+
+        function drawLagrangePotentialCurve() {
+            const svg = document.getElementById('svg-lagrange-well');
+            const path = document.getElementById('svg-well-path');
+            if (!svg || !path) return;
+
+            const width = svg.clientWidth || 300;
+            const height = 96;
+
+            const canvasW = canvasLag ? canvasLag.width : 500;
+            const x1_ratio = lagX1 / canvasW;
+            const x2_ratio = lagX2 / canvasW;
+
+            const x1_svg = x1_ratio * width;
+            const x2_svg = x2_ratio * width;
+
+            const G_sim = 1000;
+            const L1_pos = getLagrangeL1Position();
+            const L1_svg = (L1_pos / canvasW) * width;
+
+            const vL1 = - (G_sim * lagM1) / Math.abs(L1_pos - lagX1) - (G_sim * lagM2) / Math.abs(lagX2 - L1_pos);
+            const scaleY = (height - 35) / Math.abs(vL1);
+
+            let points = [];
+            for (let x = 10; x < width - 10; x += 2) {
+                const canvasX = (x / width) * canvasW;
+                const r1 = Math.abs(canvasX - lagX1);
+                const r2 = Math.abs(canvasX - lagX2);
+
+                if (r1 > 10 && r2 > 10) {
+                    const val = - (G_sim * lagM1) / r1 - (G_sim * lagM2) / r2;
+                    const py = height - 10 - Math.abs(val) * scaleY;
+                    if (py >= 10 && py <= height + 20) {
+                        points.push(`${x},${py}`);
+                    }
+                }
+            }
+
+            if (points.length > 0) {
+                path.setAttribute('d', 'M ' + points.join(' L '));
+            }
+
+            const l1Line = document.getElementById('svg-l1-line');
+            if (l1Line) {
+                l1Line.setAttribute('x1', L1_svg);
+                l1Line.setAttribute('x2', L1_svg);
+            }
+
+            const probeDot = document.getElementById('svg-probe-dot');
+            if (probeDot) {
+                const probe_ratio = shipX / canvasW;
+                const probe_svgX = probe_ratio * width;
+                const r1_probe = Math.abs(shipX - lagX1);
+                const r2_probe = Math.abs(lagX2 - shipX);
+                let v_probe = 0;
+                if (r1_probe > 10 && r2_probe > 10) {
+                    v_probe = - (G_sim * lagM1) / r1_probe - (G_sim * lagM2) / r2_probe;
+                } else {
+                    v_probe = vL1 * 3;
+                }
+                const probe_svgY = Math.max(10, Math.min(height - 5, height - 10 - Math.abs(v_probe) * scaleY));
+                probeDot.setAttribute('cx', probe_svgX);
+                probeDot.setAttribute('cy', probe_svgY);
+            }
+        }
+
+        // --- STREAMING_CHUNK: Computing and drawing potential relationships... ---
+        function updatePotentialGraphs() {
+            const mSlider = parseFloat(document.getElementById('slider-graph-m').value);
+            document.getElementById('lbl-graph-m').innerText = mSlider.toFixed(1) + ' × 10²⁴ kg';
+
+            const G = 6.674e-11;
+            const M = mSlider * 1e24;
+            const slopeVal = G * M;
+            document.getElementById('lbl-graph-slope').innerText = slopeVal.toExponential(3) + ' N m² kg⁻¹';
+
+            // Draw V vs r (Hyperbola in 4th quadrant)
+            const pathVr = document.getElementById('path-v-r');
+            if (pathVr) {
+                const w = pathVr.parentElement.clientWidth || 300;
+                const h = 160;
+                const originX = w * 0.12;
+                const endX = w * 0.95;
+                const yZero = h * 0.1;
+                const yMax = h * 0.9;
+                const graphW = endX - originX;
+                const graphH = yMax - yZero;
+
+                // Scale GM for aesthetic visual fitting
+                const scaleGM = mSlider * 7.5;
+
+                let points = [];
+                for (let px = originX + 2; px <= endX; px += 2) {
+                    const r = (px - originX) * 0.05; // horizontal coordinate
+                    if (r > 0.15) {
+                        const V = - scaleGM / r;
+                        const py = yZero + Math.min(graphH, Math.abs(V));
+                        points.push(`${px},${py}`);
+                    }
+                }
+                if (points.length > 0) {
+                    pathVr.setAttribute('d', 'M ' + points.join(' L '));
+                }
+            }
+
+            // Draw V vs 1/r (Straight Line in 4th quadrant passing through origin)
+            const lineVinv = document.getElementById('line-v-inv-r');
+            if (lineVinv) {
+                const w = lineVinv.parentElement.clientWidth || 300;
+                const h = 160;
+                const originX = w * 0.12;
+                const endX = w * 0.95;
+                const yZero = h * 0.1;
+                const yMax = h * 0.9;
+                const graphW = endX - originX;
+                const graphH = yMax - yZero;
+
+                const scaleGM = mSlider * 2.0;
+                const maxVal = graphW * scaleGM * 0.04;
+                const pyEnd = yZero + Math.min(graphH, maxVal);
+
+                lineVinv.setAttribute('x1', originX);
+                lineVinv.setAttribute('y1', yZero);
+                lineVinv.setAttribute('x2', endX);
+                lineVinv.setAttribute('y2', pyEnd);
+            }
+        }
+
+        // --- 3. SIMULATION C: ESCAPE VELOCITY & ORBIT LAUNCHER ---
+        const canvasOrbit = document.getElementById('canvas-orbit-launcher');
+        const ctxOrbit = canvasOrbit ? canvasOrbit.getContext('2d') : null;
+
+        let launchV = 5.0; // km/s scale
+        let planetM = 3.0; // planet mass
+        let satX = 0;
+        let satY = -65; // initial radial offset
+        let satVx = 5.0;
+        let satVy = 0;
+        let satTrail = [];
+        let isOrbiting = false;
+        let orbitCollision = false;
+        let orbitEscaped = false;
+
+        function updateLaunchParams() {
+            launchV = parseFloat(document.getElementById('slider-launch-v').value);
+            document.getElementById('lbl-launch-v').innerText = launchV.toFixed(2) + ' km/s';
+
+            // theoretical categorizations matching presentation
+            const r_init = 65;
+            const G_const = 100;
+            const GM = planetM * G_const;
+            const v_c = Math.sqrt(GM / r_init); // stable circular ~5.5 km/s
+            const v_e = Math.sqrt(2 * GM / r_init); // escape speed ~7.8 km/s
+
+            const scaleSpeed = launchV * 1.1; // map visually
+            const labelRegime = document.getElementById('lbl-launch-regime');
+            if (labelRegime) {
+                if (scaleSpeed < v_c * 0.9) labelRegime.innerText = "Decaying Spiral (< 7.8 km/s)";
+                else if (Math.abs(scaleSpeed - v_c) < v_c * 0.08) labelRegime.innerText = "Circular Path (= 7.8 km/s)";
+                else if (scaleSpeed < v_e) labelRegime.innerText = "Bound Ellipse (7.8 - 11.2 km/s)";
+                else if (Math.abs(scaleSpeed - v_e) < v_e * 0.05) labelRegime.innerText = "Parabolic Escape (= 11.2 km/s)";
+                else labelRegime.innerText = "Hyperbolic Escape (> 11.2 km/s)";
+            }
+        }
+
+        function fireOrbitLauncher() {
+            satX = 0;
+            satY = -65;
+            satVx = launchV * 1.1; // scale velocity appropriately
+            satVy = 0;
+            satTrail = [];
+            orbitCollision = false;
+            orbitEscaped = false;
+            isOrbiting = true;
+        }
+
+        function drawOrbitLauncher() {
+            if (!ctxOrbit) return;
+
+            const w = canvasOrbit.parentElement.clientWidth;
+            if (canvasOrbit.width !== w) {
+                canvasOrbit.width = w;
+                canvasOrbit.height = 280;
+                fireOrbitLauncher();
+            }
+
+            ctxOrbit.clearRect(0, 0, canvasOrbit.width, canvasOrbit.height);
+
+            const cx = canvasOrbit.width / 2;
+            const cy = canvasOrbit.height / 2;
+            const EarthRadius = 26;
+
+            // Physics calculation loop using Euler-Cromer
+            if (isOrbiting && !orbitCollision && !orbitEscaped) {
+                const r = Math.sqrt(satX*satX + satY*satY);
+                if (r < EarthRadius) {
+                    orbitCollision = true;
+                } else if (r > 320) {
+                    orbitEscaped = true;
+                } else {
+                    const G_const = 100;
+                    const GM = planetM * G_const;
+                    const ax = - (GM * satX) / (r*r*r);
+                    const ay = - (GM * satY) / (r*r*r);
+
+                    satVx += ax * 0.12;
+                    satVy += ay * 0.12;
+                    satX += satVx * 0.12;
+                    satY += satVy * 0.12;
+
+                    satTrail.push({x: satX, y: satY});
+                    if (satTrail.length > 300) {
+                        satTrail.shift();
+                    }
+                }
+            }
+
+            // --- DRAW EARTH PLANET ---
+            const glow = ctxOrbit.createRadialGradient(cx, cy, EarthRadius - 10, cx, cy, EarthRadius + 20);
+            glow.addColorStop(0, '#1e3a8a');
+            glow.addColorStop(0.5, 'rgba(139, 92, 246, 0.25)');
+            glow.addColorStop(1, 'rgba(0, 0, 0, 0)');
+            ctxOrbit.fillStyle = glow;
+            ctxOrbit.beginPath();
+            ctxOrbit.arc(cx, cy, EarthRadius + 20, 0, Math.PI * 2);
+            ctxOrbit.fill();
+
+            ctxOrbit.fillStyle = '#0284c7';
+            ctxOrbit.beginPath();
+            ctxOrbit.arc(cx, cy, EarthRadius, 0, Math.PI * 2);
+            ctxOrbit.fill();
+            ctxOrbit.strokeStyle = '#38bdf8';
+            ctxOrbit.lineWidth = 1.5;
+            ctxOrbit.stroke();
+
+            // Draw Mountain Peak (extremely amplified for thought experiment)
+            ctxOrbit.strokeStyle = '#475569';
+            ctxOrbit.lineWidth = 2.5;
+            ctxOrbit.beginPath();
+            ctxOrbit.moveTo(cx, cy - EarthRadius);
+            ctxOrbit.lineTo(cx, cy - EarthRadius - 10);
+            ctxOrbit.stroke();
+
+            // --- DRAW TRAIL ---
+            ctxOrbit.strokeStyle = 'rgba(167, 139, 250, 0.45)';
+            ctxOrbit.lineWidth = 1.5;
+            ctxOrbit.beginPath();
+            for (let i = 0; i < satTrail.length; i++) {
+                const px = cx + satTrail[i].x;
+                const py = cy + satTrail[i].y;
+                if (i === 0) ctxOrbit.moveTo(px, py);
+                else ctxOrbit.lineTo(px, py);
+            }
+            ctxOrbit.stroke();
+
+            // --- DRAW SATELLITE ---
+            if (!orbitCollision) {
+                ctxOrbit.fillStyle = '#fbbf24';
+                ctxOrbit.shadowBlur = 6;
+                ctxOrbit.shadowColor = '#f59e0b';
+                ctxOrbit.beginPath();
+                ctxOrbit.arc(cx + satX, cy + satY, 4, 0, Math.PI * 2);
+                ctxOrbit.fill();
+                ctxOrbit.shadowBlur = 0;
+            }
+
+            // Real-time status indicators
+            const currentSpeed = Math.sqrt(satVx*satVx + satVy*satVy) / 1.1;
+            document.getElementById('lbl-launch-speed').innerText = currentSpeed.toFixed(2) + ' km/s';
+
+            const statusEl = document.getElementById('lbl-launch-status');
+            if (statusEl) {
+                if (orbitCollision) {
+                    statusEl.innerText = "Crashed into Earth (Sub-orbital)";
+                    statusEl.className = "font-bold text-red-500";
+                } else if (orbitEscaped) {
+                    statusEl.innerText = "Escape velocity reached (Unbound)";
+                    statusEl.className = "font-bold text-purple-400";
+                } else if (isOrbiting) {
+                    statusEl.innerText = "In Orbit (Stable)";
+                    statusEl.className = "font-bold text-emerald-500";
+                } else {
+                    statusEl.innerText = "Ready to Launch";
+                    statusEl.className = "font-bold text-slate-500";
+                }
+            }
+
+            requestAnimationFrame(drawOrbitLauncher);
+        }
+
+        // ==========================================
+        // WORKBOOK DATA CHECKERS
+        // ==========================================
+        function checkTask1() {
+            const val = parseFloat(document.getElementById('task1-input').value);
+            const msg = document.getElementById('msg-task-1');
+
+            // theoretical Mars escape velocity is ~5026 m/s (Accept tolerance 4950 - 5100 m/s)
+            const correctValue = Math.abs(val - 5026) < 80;
+
+            if (correctValue) {
+                msg.textContent = "Correct! [6/6 Marks] The escape velocity of Mars is approximately 5,026 m/s (or 5.03 km/s).";
+                msg.className = "mt-4 font-semibold text-green-400 bg-green-950/20 border border-green-900/50 p-3 rounded-lg text-sm";
+            } else {
+                msg.textContent = "Incorrect. Remember the escape speed formula is sqrt(2*G*M / R). Double-check your planetary exponents.";
+                msg.className = "mt-4 font-semibold text-red-400 bg-red-950/20 border border-red-900/50 p-3 rounded-lg text-sm";
+            }
+        }
+
+        function checkTask2() {
+            const val = parseFloat(document.getElementById('task2-input').value);
+            const msg = document.getElementById('msg-task-2');
+
+            // theoretical L1 is 3.456 × 10^8 m (Accept tolerance 3.4e8 - 3.5e8)
+            const correctValue = Math.abs(val - 3.456e8) < 4e6 || Math.abs(val - 3.46e8) < 4e6;
+
+            if (correctValue) {
+                msg.textContent = "Correct! [4/4 Marks] Beautiful. The L1 Lagrangian point resides at exactly 3.46 × 10⁸ meters from Earth's center (90% of the Earth-Moon separation).";
+                msg.className = "mt-4 font-semibold text-green-400 bg-green-950/20 border border-green-900/50 p-3 rounded-lg text-sm";
+            } else {
+                msg.textContent = "Incorrect. Use the balanced force ratio: r1/r2 = sqrt(M1/M2) with Earth mass = 81 Moon masses.";
+                msg.className = "mt-4 font-semibold text-red-400 bg-red-950/20 border border-red-900/50 p-3 rounded-lg text-sm";
+            }
+        }
+
+        function checkTask3() {
+            const val = parseFloat(document.getElementById('task3-input').value);
+            const msg = document.getElementById('msg-task-3');
+
+            // theoretical Work Done is ~63.7 GJ (Accept tolerance 62.0 - 65.0)
+            const correctValue = Math.abs(val - 63.7) < 1.5;
+
+            if (correctValue) {
+                msg.textContent = "Correct! [5/5 Marks] Incredible work. The energy required to lift the payload to geostationary altitude is approximately 63.7 GJ.";
+                msg.className = "mt-4 font-semibold text-green-400 bg-green-950/20 border border-green-900/50 p-3 rounded-lg text-sm";
+            } else {
+                msg.textContent = "Incorrect. Remember that the work required is W = m * \u0394V, and that \u0394V is calculated using the total distance from Earth's center (R_E + h). Convert your final answer from Joules to GigaJoules (GJ).";
+                msg.className = "mt-4 font-semibold text-red-400 bg-red-950/20 border border-red-900/50 p-3 rounded-lg text-sm";
+            }
+        }
+
+        const mcqAnswers = {
+            1: 'B',
+            2: 'A',
+            3: 'C',
+            4: 'B',
+            5: 'B'
+        };
+
+        function checkMCQ(qNum, selected, btnEl) {
+            const feedback = document.getElementById("feedback-" + qNum);
+            const buttons = document.querySelectorAll(".quiz-opt-" + qNum);
+            
+            feedback.classList.remove('hidden', 'text-green-400', 'text-red-400', 'bg-green-950/20', 'bg-red-950/20', 'border-green-900/50', 'border-red-900/50');
+            
+            if (selected === mcqAnswers[qNum]) {
+                feedback.innerText = "Correct! Excellent grasp of Gravitational potential energy and orbit profiles.";
+                feedback.classList.add('text-green-400', 'bg-green-950/20', 'border', 'border-green-900/50');
+            } else {
+                feedback.innerText = "Incorrect. The correct answer was option " + mcqAnswers[qNum] + ".";
+                feedback.classList.add('text-red-400', 'bg-red-950/20', 'border', 'border-red-900/50');
+            }
+            feedback.classList.remove('hidden');
+
+            buttons.forEach(btn => {
+                btn.classList.remove('ring-2', 'ring-purple-500', 'bg-purple-50/20');
+            });
+            btnEl.classList.add('ring-2', 'ring-purple-500', 'bg-purple-50/20');
+        }
+
+        function toggleSolution(id) {
+            const el = document.getElementById(id);
+            if (el) {
+                el.classList.toggle('hidden');
+            }
+        }
+
+        // --- INITIALIZATION ---
+        window.addEventListener('DOMContentLoaded', () => {
+            updateEquipotentialParams();
+            drawEquipotentialMap();
+
+            updateLagrangeParams();
+            drawLagrangeMap();
+
+            updatePotentialGraphs(); // Initialize curves
+
+            updateLaunchParams();
+            fireOrbitLauncher();
+            drawOrbitLauncher();
+        });
+
+        // Redraw curves when window scales
+        window.addEventListener('resize', () => {
+            updatePotentialGraphs();
+        });
+    </script>
+</body>
+</html>
